@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.12.5](https://github.com/Endika/EventSplit/compare/v3.12.4...v3.12.5) (2026-12-01)
+
+
+### Bug Fixes
+
+* **deps:** bump glob override to 14 and cross-spawn to 7.1 ([f1aeca2](https://github.com/Endika/EventSplit/commit/f1aeca257ff60fdee31a68b6540c0bf9560af898))
+
 ## [3.12.4](https://github.com/Endika/EventSplit/compare/v3.12.3...v3.12.4) (2026-11-25)
 
 
