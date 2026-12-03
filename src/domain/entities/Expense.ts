@@ -17,8 +17,8 @@ export interface ExpenseSnapshot {
   deletedAt: string | null
 }
 
-export const DESCRIPTION_MIN = 3
-export const DESCRIPTION_MAX = 100
+const DESCRIPTION_MIN = 3
+const DESCRIPTION_MAX = 100
 
 interface ExpenseInput {
   paidBy: string

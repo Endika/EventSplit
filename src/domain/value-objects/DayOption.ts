@@ -62,7 +62,7 @@ export function isValidOption(o: DayOption): boolean {
   return spanDays(o) <= MAX_SPAN_DAYS
 }
 
-export function compareOptions(a: DayOption, b: DayOption): number {
+function compareOptions(a: DayOption, b: DayOption): number {
   return a.start === b.start ? a.end.localeCompare(b.end) : a.start.localeCompare(b.start)
 }
 
@@ -81,7 +81,7 @@ export function expandDays(o: DayOption): string[] {
   return out
 }
 
-export function coversDay(o: DayOption, iso: string): boolean {
+function coversDay(o: DayOption, iso: string): boolean {
   return iso >= o.start && iso <= o.end
 }
 

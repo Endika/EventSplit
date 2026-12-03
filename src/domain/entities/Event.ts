@@ -52,10 +52,10 @@ export interface HistoryEntry {
   description: string
 }
 
-export const MAX_HISTORY_ENTRIES = 30
+const MAX_HISTORY_ENTRIES = 30
 export const EVENT_NAME_MIN = 3
 export const EVENT_NAME_MAX = 100
-export const AVAILABILITY_NOTE_MAX = 200
+const AVAILABILITY_NOTE_MAX = 200
 
 /** Keep only the most recent entries; history is an informational audit log. */
 export function capHistory(entries: HistoryEntry[]): HistoryEntry[] {
