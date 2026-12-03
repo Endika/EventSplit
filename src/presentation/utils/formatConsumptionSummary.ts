@@ -1,12 +1,6 @@
-import type { ConsumptionResult } from '@/domain/services/UserConsumptionAggregator'
+import type { ConsumptionResult, DetailLine } from '@/domain/services/UserConsumptionAggregator'
 
 type T = (key: string) => string
-
-export interface DetailLine {
-  item: string
-  quantity: number
-  unit: string
-}
 
 export interface ConsumptionBlocks {
   mode: 'empty' | 'onlyBrings' | 'full'

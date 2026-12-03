@@ -1,8 +1,5 @@
 import { type DayOption, optionsCoveringDay } from '@/domain/value-objects/DayOption'
 
-/** Warm steps above zero. Level 0 means nobody, level 4 means everybody. */
-export const HEAT_LEVELS = 4
-
 /**
  * A single vote is already level 1: an option someone picked must never be
  * painted as empty. The three steps above it split the rest by proportion.

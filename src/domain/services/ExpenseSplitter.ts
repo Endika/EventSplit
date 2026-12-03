@@ -24,13 +24,13 @@ export interface SplitterInput {
   }[]
 }
 
-export interface UserBalance {
+interface UserBalance {
   userId: string
   spentCents: number
   balanceCents: number
 }
 
-export interface Transfer {
+interface Transfer {
   from: string
   to: string
   cents: number

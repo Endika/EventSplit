@@ -7,11 +7,11 @@ export interface DetailLine {
   unit: string
 }
 
-export interface BroughtLine {
+interface BroughtLine {
   item: string
 }
 
-export interface SharedLine {
+interface SharedLine {
   item: string
 }
 

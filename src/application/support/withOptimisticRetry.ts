@@ -18,7 +18,7 @@ const MAX_DELAY_MS = 600
  * spacing retries with randomised delays keeps contending clients from
  * ping-ponging and exhausting their budget in a burst. Exported for testing.
  */
-export function backoffDelayMs(attempt: number): number {
+function backoffDelayMs(attempt: number): number {
   const cap = Math.min(MAX_DELAY_MS, BASE_DELAY_MS * 2 ** attempt)
   return Math.floor(Math.random() * cap)
 }

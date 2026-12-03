@@ -1,4 +1,4 @@
-export interface ManualShare {
+interface ManualShare {
   userId: string
   cents: number
   paid: boolean
