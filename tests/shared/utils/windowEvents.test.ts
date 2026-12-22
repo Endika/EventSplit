@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { reportError, ERROR_EVENT } from '@/shared/utils/reportError'
 import { isStaleClientError, STALE_CLIENT_EVENT } from '@/shared/utils/staleClient'

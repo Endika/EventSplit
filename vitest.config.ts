@@ -6,7 +6,8 @@ export default defineConfig({
   plugins: [react()],
   resolve: { alias: { '@': resolve(__dirname, 'src') } },
   test: {
-    environment: 'jsdom',
+    // A test that needs the DOM asks for it with a `@vitest-environment jsdom` comment.
+    environment: 'node',
     globals: true,
     setupFiles: ['./tests/setup.ts'],
     exclude: [...configDefaults.exclude, '.stryker-tmp/**'],

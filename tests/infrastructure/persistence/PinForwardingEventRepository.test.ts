@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { describe, it, expect, beforeEach, vi } from 'vitest'
 import { CreateEventHandler } from '@/application/handlers/CreateEventHandler'
 import { SetEditPinHandler } from '@/application/handlers/SetEditPinHandler'

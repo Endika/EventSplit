@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { describe, it, expect } from 'vitest'
 import { screen } from '@testing-library/react'
 import { GeneralSummary } from '@/presentation/components/features/event/GeneralSummary'

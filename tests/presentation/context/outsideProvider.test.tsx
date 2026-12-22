@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { it, expect } from 'vitest'
 import { renderHook } from '@testing-library/react'
 import { useContainer } from '@/presentation/context/ContainerProvider'
