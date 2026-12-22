@@ -74,7 +74,8 @@ describe('useTheme', () => {
     vi.restoreAllMocks()
   })
 
-  it('cycles light, dark, system, light', () => {
+  it('cycles light, dark, system, light, with system as light where the browser cannot tell', () => {
+    vi.stubGlobal('matchMedia', undefined)
     localStorage.setItem(KEY, 'light')
     const { result } = renderHook(() => useTheme())
     const seen = [1, 2, 3].map(() => {
