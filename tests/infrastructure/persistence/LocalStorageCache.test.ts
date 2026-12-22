@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { describe, it, expect, beforeEach } from 'vitest'
 import { LocalStorageCache } from '@/infrastructure/persistence/LocalStorageCache'
 import { Event } from '@/domain/entities/Event'

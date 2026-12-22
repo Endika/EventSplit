@@ -1,3 +1,4 @@
+// @vitest-environment jsdom
 import { describe, it, expect } from 'vitest'
 import { fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { LocalStorageCache } from '@/infrastructure/persistence/LocalStorageCache'
