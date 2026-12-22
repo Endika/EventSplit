@@ -4,7 +4,12 @@ import { resolve } from 'node:path'
 
 export default defineConfig({
   plugins: [react()],
-  resolve: { alias: { '@': resolve(__dirname, 'src') } },
+  resolve: {
+    alias: {
+      '@': resolve(__dirname, 'src'),
+      'virtual:pwa-register/react': resolve(__dirname, 'tests/support/pwaRegister.ts'),
+    },
+  },
   test: {
     // A test that needs the DOM asks for it with a `@vitest-environment jsdom` comment.
     environment: 'node',
