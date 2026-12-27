@@ -1,25 +1,7 @@
-import { useCallback, useEffect, useId, useRef, type KeyboardEvent, type ReactNode } from 'react'
+import { useId, type ReactNode } from 'react'
 import { useTranslation } from 'react-i18next'
 import { IconClose } from '@/presentation/components/common/icons'
-import { initialFocus, tabWrapTarget } from '@/presentation/utils/focusTrap'
-
-const FOCUSABLE = [
-  'a[href]',
-  'button:not([disabled])',
-  'input:not([disabled]):not([type="hidden"])',
-  'select:not([disabled])',
-  'textarea:not([disabled])',
-  '[tabindex]:not([tabindex="-1"])',
-].join(',')
-
-/**
- * Everything the user can tab to, in document order. The selector already
- * rules out disabled and hidden controls; the panel's own content is either
- * rendered or it is not, so there is nothing else to filter.
- */
-function focusableIn(panel: HTMLElement): HTMLElement[] {
-  return [...panel.querySelectorAll<HTMLElement>(FOCUSABLE)]
-}
+import { useDialogFocus } from '@/presentation/components/common/useDialogFocus'
 
 /**
  * Everything destructive in this app goes through here — deleting an expense,
@@ -47,48 +29,7 @@ export function Modal({
   // A fixed id collided whenever two modals stacked, which is exactly when a
   // screen reader most needs to know which one it is in.
   const titleId = useId()
-  const panelRef = useRef<HTMLDivElement>(null)
-  const closeRef = useRef<HTMLButtonElement>(null)
-  const triggerRef = useRef<HTMLElement | null>(null)
-
-  useEffect(() => {
-    if (!open) return
-    const panel = panelRef.current
-    if (!panel) return
-    triggerRef.current = document.activeElement as HTMLElement | null
-
-    // React's own autoFocus has already run; don't fight a form that chose its
-    // own first field.
-    if (!panel.contains(document.activeElement)) {
-      initialFocus(focusableIn(panel), closeRef.current, panel).focus()
-    }
-
-    return () => {
-      const trigger = triggerRef.current
-      if (trigger?.isConnected) trigger.focus()
-    }
-  }, [open])
-
-  const onKeyDown = useCallback(
-    (e: KeyboardEvent<HTMLDivElement>) => {
-      if (e.key === 'Escape') {
-        if (!dismissable) return
-        // Stop here so a stacked modal only closes the one on top.
-        e.stopPropagation()
-        onClose?.()
-        return
-      }
-      if (e.key !== 'Tab') return
-      const panel = panelRef.current
-      if (!panel) return
-      const target = tabWrapTarget(focusableIn(panel), document.activeElement, panel, e.shiftKey)
-      if (target) {
-        e.preventDefault()
-        target.focus()
-      }
-    },
-    [dismissable, onClose],
-  )
+  const { panelRef, closeRef, onKeyDown } = useDialogFocus(open, dismissable ? onClose : undefined)
 
   if (!open) return null
 

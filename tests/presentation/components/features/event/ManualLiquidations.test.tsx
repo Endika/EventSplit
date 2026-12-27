@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, it, expect } from 'vitest'
-import { fireEvent, screen, waitFor } from '@testing-library/react'
+import { fireEvent, screen, waitFor, within } from '@testing-library/react'
 import { ManualLiquidations } from '@/presentation/components/features/event/ManualLiquidations'
 import type { ManualLiquidationSnapshot } from '@/domain/entities/ManualLiquidation'
 import { makeEvent, makeUser, uid } from '../../../../support/eventFixtures'
@@ -43,8 +43,12 @@ describe('ManualLiquidations', () => {
 
     type(/concept/i, ' Boat trip ')
     type(/amount/i, '12.5')
-    fireEvent.change(screen.getByRole('combobox'), { target: { value: ANE } })
-    fireEvent.click(screen.getByRole('button', { name: 'Iker' }))
+    fireEvent.change(screen.getByRole('combobox', { name: 'Who advanced it' }), {
+      target: { value: ANE },
+    })
+    const people = within(screen.getByRole('group', { name: 'Split between' }))
+    fireEvent.click(people.getByRole('button', { name: 'Iker' }))
+    expect(people.getByRole('button', { pressed: true })).toHaveTextContent('Iker')
     fireEvent.click(screen.getByRole('button', { name: 'Save' }))
     await waitFor(async () => expect((await app.saved()).manualLiquidations).toHaveLength(1))
     expect((await app.saved()).manualLiquidations[0]).toMatchObject({

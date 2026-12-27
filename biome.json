@@ -100,7 +100,7 @@
         "useFocusableInteractive": "off",
         "noSvgWithoutTitle": "off",
         "useAriaPropsSupportedByRole": "off",
-        "noLabelWithoutControl": "off"
+        "noLabelWithoutControl": { "level": "error", "options": { "inputComponents": ["Input"] } }
       }
     }
   },
