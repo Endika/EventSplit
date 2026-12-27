@@ -29,6 +29,29 @@ describe('EventTabs', () => {
     expect(await screen.findByRole('button', { name: /add participant/i })).toBeInTheDocument()
   })
 
+  it('works the menu drawer from the keyboard, under its own dialogs too', async () => {
+    await open()
+    const trigger = screen.getByRole('button', { name: 'Open menu' })
+    trigger.focus()
+    fireEvent.click(trigger)
+    const drawer = screen.getByRole('dialog', { name: 'Menu' })
+    const escape = () => fireEvent.keyDown(document.activeElement!, { key: 'Escape' })
+    expect(drawer).toContainElement(document.activeElement as HTMLElement)
+
+    within(drawer).getByRole('button', { name: 'Home' }).focus()
+    fireEvent.keyDown(document.activeElement!, { key: 'Tab' })
+    expect(within(drawer).getByRole('button', { name: 'Close menu' })).toHaveFocus()
+
+    fireEvent.click(within(drawer).getAllByRole('button', { pressed: false })[0]!)
+    expect(screen.getAllByRole('dialog')).toHaveLength(2)
+    escape()
+    expect(screen.getAllByRole('dialog')).toEqual([drawer])
+
+    escape()
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(trigger).toHaveFocus()
+  })
+
   it('moves to the next or previous tab on a long horizontal swipe and ignores the rest', async () => {
     await open()
     fireEvent.click(within(bar()).getByRole('button', { name: 'People' }))

@@ -22,10 +22,10 @@ export default defineConfig({
       exclude: ['**/*.d.ts', 'src/main.tsx'],
       thresholds: {
         autoUpdate: (value: number) => Math.floor(value),
-        lines: 91,
+        lines: 92,
         branches: 89,
         functions: 87,
-        statements: 90,
+        statements: 91,
       },
     },
   },

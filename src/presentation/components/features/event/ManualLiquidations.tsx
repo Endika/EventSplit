@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useId, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useEventState } from '@/presentation/context/EventContext'
 import { useContainer } from '@/presentation/context/ContainerProvider'
@@ -33,6 +33,8 @@ export function ManualLiquidations() {
   const { guardedExecute } = useWriteGuard()
   const [adding, setAdding] = useState(false)
   const [editingId, setEditingId] = useState<string | null>(null)
+  const paidById = useId()
+  const affectsId = useId()
   const [concept, setConcept] = useState('')
   const [amount, setAmount] = useState('')
   const [paidBy, setPaidBy] = useState<string | ''>('')
@@ -167,8 +169,11 @@ export function ManualLiquidations() {
             value={amount}
             onChange={(e) => setAmount(e.target.value)}
           />
-          <label className="fineprint block">{t('liquidations.paidByLabel')}</label>
+          <label htmlFor={paidById} className="fineprint block">
+            {t('liquidations.paidByLabel')}
+          </label>
           <select
+            id={paidById}
             className="min-h-11 w-full border border-border bg-elevated px-2 text-base text-ink sm:text-sm"
             value={paidBy}
             onChange={(e) => setPaidBy(e.target.value)}
@@ -180,13 +185,16 @@ export function ManualLiquidations() {
               </option>
             ))}
           </select>
-          <label className="fineprint block">{t('liquidations.affects')}</label>
-          <div className="flex flex-wrap gap-2">
+          <span id={affectsId} className="fineprint block">
+            {t('liquidations.affects')}
+          </span>
+          <div role="group" aria-labelledby={affectsId} className="flex flex-wrap gap-2">
             {payingUsers(event.users).map((u) => (
               <button
                 key={u.id}
                 type="button"
                 onClick={() => setAffects((prev) => toggleOne(u.id, prev))}
+                aria-pressed={affects.includes(u.id)}
                 className={`inline-flex min-h-11 items-center px-3 text-xs font-semibold uppercase tracking-[0.08em] ${
                   affects.includes(u.id)
                     ? 'bg-brand text-white dark:text-bg'

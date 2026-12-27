@@ -9,6 +9,7 @@ import {
   swipeStep,
   type Tab,
 } from '@/presentation/utils/eventTabs'
+import { useDialogFocus } from '@/presentation/components/common/useDialogFocus'
 import { ShareButton } from '@/presentation/components/common/ShareButton'
 import {
   IconCalendar,
@@ -48,6 +49,7 @@ export function EventTabs() {
   const { event } = useEventState()
   const [active, setActive] = useState<Tab>(() => defaultTabForStage(event?.stage))
   const [drawerOpen, setDrawerOpen] = useState(false)
+  const { panelRef, closeRef, onKeyDown } = useDialogFocus(drawerOpen, () => setDrawerOpen(false))
 
   const tabs = TAB_KEYS.map((key) => ({ key, label: t(`tabs.${key}`) }))
 
@@ -145,10 +147,13 @@ export function EventTabs() {
       {/* MOBILE — slide-out drawer */}
       {drawerOpen && (
         <div
-          className="fixed inset-0 z-50 md:hidden"
+          ref={panelRef}
+          className="fixed inset-0 z-50 focus:outline-none md:hidden"
           role="dialog"
           aria-modal="true"
           aria-label={t('tabs.menu')}
+          tabIndex={-1}
+          onKeyDown={onKeyDown}
         >
           <div
             className="absolute inset-0 bg-black/60 backdrop-blur-sm"
@@ -158,6 +163,7 @@ export function EventTabs() {
             <div className="flex items-center justify-between border-b border-border p-4">
               <div className="truncate text-sm font-semibold text-ink">{event?.name ?? ''}</div>
               <button
+                ref={closeRef}
                 type="button"
                 onClick={() => setDrawerOpen(false)}
                 aria-label={t('tabs.closeMenu')}
