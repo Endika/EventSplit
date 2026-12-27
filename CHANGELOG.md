@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.12.6](https://github.com/Endika/EventSplit/compare/v3.12.5...v3.12.6) (2026-12-27)
+
+
+### Bug Fixes
+
+* close the mobile menu with escape and name the settlement fields ([143a7d6](https://github.com/Endika/EventSplit/commit/143a7d6ec0adb210a12445250573fd3d3969d3ba))
+
 ## [3.12.5](https://github.com/Endika/EventSplit/compare/v3.12.4...v3.12.5) (2026-12-01)
 
 
