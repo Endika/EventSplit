@@ -27,6 +27,7 @@ export function EventPage({ eventId }: { eventId: string }) {
   useEffect(() => {
     const cache = container.resolve<LocalStorageCache>('cache')
     const identity = cache.getIdentity(eventId)
+    // biome-ignore lint/nursery/useReactCompiler: the identity lives in the cache, outside React
     if (identity) setMe(toCurrentUser(identity))
   }, [eventId, container, setMe])
 
