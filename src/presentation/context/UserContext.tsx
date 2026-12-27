@@ -20,14 +20,14 @@ export function UserProvider({ children }: { children: ReactNode }) {
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }
 
-// eslint-disable-next-line react-refresh/only-export-components
+// biome-ignore lint/style/useComponentExportOnlyModules: kept next to its provider
 export function useCurrentUser(): CurrentUser | null {
   const c = useContext(Ctx)
   if (!c) throw new Error('useCurrentUser must be used within UserProvider')
   return c.user
 }
 
-// eslint-disable-next-line react-refresh/only-export-components
+// biome-ignore lint/style/useComponentExportOnlyModules: kept next to its provider
 export function useSetCurrentUser(): (u: CurrentUser | null) => void {
   const c = useContext(Ctx)
   if (!c) throw new Error('useSetCurrentUser must be used within UserProvider')

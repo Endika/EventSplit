@@ -64,7 +64,7 @@ export function WriteGuardProvider({ children }: { children: ReactNode }) {
   )
 }
 
-// eslint-disable-next-line react-refresh/only-export-components
+// biome-ignore lint/style/useComponentExportOnlyModules: kept next to its provider
 export function useWriteGuard(): WriteGuardState {
   const c = useContext(Ctx)
   if (!c) throw new Error('useWriteGuard must be used within WriteGuardProvider')

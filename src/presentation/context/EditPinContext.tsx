@@ -36,12 +36,13 @@ export function EditPinProvider({ children }: { children: ReactNode }) {
     void revision // a new store identity per change re-renders every consumer
     const holder = container.resolve<UnlockedPinHolder>('unlockedPin')
     return { pinFor: (eventId) => holder.get(eventId), setPin }
+    // biome-ignore lint/nursery/useReactCompiler: the revision gives the store a new identity on every change
   }, [container, setPin, revision])
 
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>
 }
 
-// eslint-disable-next-line react-refresh/only-export-components
+// biome-ignore lint/style/useComponentExportOnlyModules: kept next to its provider
 export function useEditPins(): EditPinStore {
   const s = useContext(Ctx)
   if (!s) throw new Error('useEditPins must be used within EditPinProvider')
@@ -49,7 +50,7 @@ export function useEditPins(): EditPinStore {
 }
 
 /** The PIN for one event; with no event yet, there is no PIN and setting is a no-op. */
-// eslint-disable-next-line react-refresh/only-export-components
+// biome-ignore lint/style/useComponentExportOnlyModules: kept next to its provider
 export function useEditPin(eventId: string | undefined): {
   pin: string | null
   setPin: (pin: string | null) => void

@@ -16,7 +16,7 @@ export function SyncProvider({ children }: { children: ReactNode }) {
   return <Ctx.Provider value={{ online }}>{children}</Ctx.Provider>
 }
 
-// eslint-disable-next-line react-refresh/only-export-components
+// biome-ignore lint/style/useComponentExportOnlyModules: kept next to its provider
 export function useOnlineStatus(): boolean {
   const c = useContext(Ctx)
   if (!c) throw new Error('useOnlineStatus must be used within SyncProvider')

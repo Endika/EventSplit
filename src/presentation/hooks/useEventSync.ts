@@ -94,9 +94,8 @@ export function useEventSync(eventId: string): {
     const cache = container.resolve<LocalStorageCache>('cache')
     const heldPin = container.resolve<UnlockedPinHolder>('unlockedPin').get(eventId)
     const cached = usableCopy(cache, eventId, heldPin)
+    // biome-ignore lint/nursery/useReactCompiler: the cached copy goes on screen while the server answers
     if (cached) setEvent(cached.snapshot, cached.version)
-    // reconcile is async: state is set after the await, never synchronously.
-    // eslint-disable-next-line react-hooks/set-state-in-effect
     void reconcile({ silent: true })
   }, [eventId, container, setEvent, reconcile])
 
