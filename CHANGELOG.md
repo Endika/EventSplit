@@ -1,5 +1,12 @@
 # Changelog
 
+## [3.12.7](https://github.com/Endika/EventSplit/compare/v3.12.6...v3.12.7) (2026-12-31)
+
+
+### Bug Fixes
+
+* **deps:** bump dev dependencies to clear security advisories ([ee4e989](https://github.com/Endika/EventSplit/commit/ee4e9895eda20307f910c6114045f1c7f2286c24))
+
 ## [3.12.6](https://github.com/Endika/EventSplit/compare/v3.12.5...v3.12.6) (2026-12-27)
 
 
